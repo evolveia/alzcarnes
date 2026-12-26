@@ -23,6 +23,8 @@ export function ServicesSection({ onSelectSubject }: ServicesSectionProps) {
       backgroundImage={SCENE_IMAGES.heroSustainablePasture}
       backgroundAlt="Pastagem sustentável paraense ao entardecer"
       imageOpacity="opacity-42"
+      panDirection="left"
+      parallaxStrength={13}
       overlayClassName="bg-gradient-to-b from-[#0A0A0A]/78 via-[#120d0e]/64 to-[#0A0A0A]/80"
       className="py-24 lg:py-32 border-t border-[#C5A059]/12"
     >

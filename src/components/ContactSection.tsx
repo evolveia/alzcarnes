@@ -89,6 +89,8 @@ export function ContactSection({
       backgroundImage={SCENE_IMAGES.heroNobleCuts}
       backgroundAlt="Cortes bovinos selecionados sobre ardósia escura"
       imageOpacity="opacity-48"
+      panDirection="right"
+      parallaxStrength={11}
       overlayClassName="bg-gradient-to-b from-[#0A0A0A]/76 via-[#0A0A0A]/54 to-[#050505]/92"
       className="py-24 lg:py-32"
     >

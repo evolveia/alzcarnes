@@ -10,6 +10,8 @@ export function AboutSection() {
       backgroundImage={SCENE_IMAGES.aboutButcherCraft}
       backgroundAlt="Especialista inspecionando corte bovino marmorizado em câmara fria"
       imageOpacity="opacity-55"
+      panDirection="right"
+      parallaxStrength={12}
       overlayClassName="bg-gradient-to-b from-[#0A0A0A]/74 via-[#0A0A0A]/56 to-[#0A0A0A]/78"
       className="py-24 lg:py-32"
     >

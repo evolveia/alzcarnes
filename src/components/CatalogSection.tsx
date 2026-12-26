@@ -69,11 +69,13 @@ export function CatalogSection({ onRequestQuote }: CatalogSectionProps) {
       backgroundImage={SCENE_IMAGES.catalogChurrascoGrill}
       backgroundAlt="Churrasco de cortes bovinos nobres na brasa"
       imageOpacity="opacity-38"
+      panDirection="right"
+      parallaxStrength={14}
       overlayClassName="bg-gradient-to-b from-[#0A0A0A]/80 via-[#0E0B0B]/66 to-[#0A0A0A]/82"
       className="py-24 lg:py-32 border-t border-[#C5A059]/12"
     >
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        {/* Header & Category Filters */}
+        {/* Cabeçalho e filtros de categoria */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

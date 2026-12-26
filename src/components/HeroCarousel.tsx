@@ -1,5 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { HERO_SLIDES } from '../data/siteData';
 import { ResilientImage } from './ResilientImage';
@@ -10,6 +18,42 @@ export function HeroCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.3,
+  });
+
+  const bgY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? ['0%', '0%'] : ['0%', '22%']);
+  const bgScale = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [1, 1] : [1, 1.12]);
+  const bgOpacity = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [1, 1] : [1, 0.52]);
+  const contentY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [0, 0] : [0, -48]);
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothPointerX = useSpring(pointerX, { stiffness: 90, damping: 22 });
+  const smoothPointerY = useSpring(pointerY, { stiffness: 90, damping: 22 });
+
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (prefersReducedMotion || event.pointerType !== 'mouse') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - 0.5;
+    const ny = (event.clientY - rect.top) / rect.height - 0.5;
+    pointerX.set(-nx * 18);
+    pointerY.set(-ny * 12);
+  };
+
+  const handlePointerLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -45,50 +89,68 @@ export function HeroCarousel() {
   return (
     <section
       id="inicio"
+      ref={heroRef}
       aria-label="Destaques ALZ Comércio de Carnes"
       onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseLeave={() => {
+        setIsPaused(false);
+        handlePointerLeave();
+      }}
+      onPointerMove={handlePointerMove}
       className="relative flex min-h-[680px] h-screen w-full items-center overflow-hidden bg-[#0A0A0A]"
     >
-      {/* Background slides with crossfade and slow Ken Burns zoom */}
-      <AnimatePresence mode="sync">
+      {/* Fundo com transição, efeito Ken Burns e parallax no scroll */}
+      <motion.div
+        style={{ y: bgY, scale: bgScale, opacity: bgOpacity }}
+        className="pointer-events-none absolute -inset-[3%] z-0 will-change-transform"
+        aria-hidden="true"
+      >
         <motion.div
-          key={activeSlide.id}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0.2 : 1.0, ease: 'easeInOut' }}
-          className="absolute inset-0 z-0"
+          style={{ x: smoothPointerX, y: smoothPointerY }}
+          className="relative h-full w-full will-change-transform"
         >
-          <ResilientImage
-            src={activeSlide.image}
-            alt={activeSlide.imageAlt}
-            loading="eager"
-            style={{ objectPosition: activeSlide.objectPosition }}
-            className={`h-full w-full object-cover ${
-              prefersReducedMotion ? '' : 'animate-ken-burns'
-            }`}
-          />
-          {/* Balanced luxury gradient scrim ~30% lighter for vivid photography and crisp typography */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/72 via-[#0A0A0A]/42 to-[#0A0A0A]/8"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/75 via-transparent to-[#0A0A0A]/28"
-          />
+          <AnimatePresence mode="sync">
+            <motion.div
+              key={activeSlide.id}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0.2 : 1.0, ease: 'easeInOut' }}
+              className="absolute inset-0 z-0"
+            >
+              <ResilientImage
+                src={activeSlide.image}
+                alt={activeSlide.imageAlt}
+                loading="eager"
+                style={{ objectPosition: activeSlide.objectPosition }}
+                className={`h-full w-full object-cover ${
+                  prefersReducedMotion ? '' : 'animate-ken-burns'
+                }`}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/72 via-[#0A0A0A]/42 to-[#0A0A0A]/8"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/75 via-transparent to-[#0A0A0A]/28"
+              />
+            </motion.div>
+          </AnimatePresence>
         </motion.div>
-      </AnimatePresence>
+      </motion.div>
 
-      {/* Subtle burgundy ambient vignette accent */}
+      {/* Detalhe visual em bordô */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-32 bottom-0 z-10 h-96 w-96 rounded-full bg-[#5A1A26]/20 blur-[120px]"
       />
 
-      {/* Foreground Slide Content */}
-      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 pt-20 pb-24 lg:px-8">
+      {/* Conteúdo principal do slide com deslocamento suave em camada */}
+      <motion.div
+        style={{ y: contentY }}
+        className="relative z-20 mx-auto w-full max-w-7xl px-5 pt-20 pb-24 lg:px-8 will-change-transform"
+      >
         <div className="max-w-2xl">
           <AnimatePresence mode="wait">
             <motion.div
@@ -128,7 +190,7 @@ export function HeroCarousel() {
             </motion.div>
           </AnimatePresence>
         </div>
-      </div>
+      </motion.div>
 
       {/* Bottom Controls Bar: Slide Indicators & Manual Arrows */}
       <div className="absolute inset-x-0 bottom-24 z-20 mx-auto flex max-w-7xl items-center justify-between px-5 sm:bottom-8 sm:pr-24 lg:px-8 lg:pr-28">

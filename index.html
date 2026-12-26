@@ -3,35 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALZ Comércio de Carnes | Distribuidora Bovina em Belém e Pará</title>
+    <title>ALZ Comércio de Carnes | Distribuidora Bovina no Pará</title>
     <meta
       name="description"
-      content="Distribuidora de carnes bovinas sediada no Pará. Abastecemos açougues em Belém e Ananindeua com origem certificada, rastreabilidade digital e cadeia de frio rigorosa."
+      content="Abastecemos açougues em Belém e Ananindeua com carnes bovinas selecionadas, cadeia de frio monitorada e rastreabilidade digital."
     />
     <meta
       name="keywords"
       content="ALZ Comércio de Carnes, distribuidora de carnes Pará, carne bovina Belém, atacado de carne Ananindeua, açougue sustentável Pará, rastreabilidade bovina"
     />
     <meta name="author" content="ALZ Comércio de Carnes" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0A0A0A" />
+    <link rel="canonical" href="__SITE_URL__/" />
 
-    <!-- Favicon -->
+    <!-- Ícones do Site e Manifest -->
     <link rel="icon" type="image/png" href="/images/alz-emblem.png" />
-    <link rel="apple-touch-icon" href="/images/alz-emblem.png" />
+    <link rel="shortcut icon" type="image/png" href="/images/alz-emblem.png" />
+    <link rel="apple-touch-icon" sizes="1024x1024" href="/images/alz-emblem.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Open Graph / Social Meta Tags -->
+    <!-- Open Graph / WhatsApp / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="__SITE_URL__/" />
     <meta property="og:site_name" content="ALZ Comércio de Carnes" />
     <meta
       property="og:title"
-      content="ALZ Comércio de Carnes | Excelência e Rastreabilidade no Pará"
+      content="ALZ Comércio de Carnes | Distribuidora Bovina no Pará"
     />
     <meta
       property="og:description"
-      content="Conectamos fazendas com conformidade socioambiental aos açougues de Belém e Ananindeua. Logística frigorífica inteligente e rastreio por lote."
+      content="Abastecemos açougues em Belém e Ananindeua com carnes bovinas selecionadas, cadeia de frio monitorada e rastreabilidade digital."
     />
-    <meta property="og:image" content="/images/alz-banner.jpg" />
+    <meta property="og:image" content="__SITE_URL__/images/alz-banner.jpg" />
+    <meta property="og:image:secure_url" content="__SITE_URL__/images/alz-banner.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -40,19 +46,32 @@
       content="ALZ Comércio de Carnes - Cortes nobres bovinos sobre pedra escura"
     />
 
-    <!-- Twitter Card -->
+    <!-- Schema.org Microdata (fallback de prévia para mensageiros) -->
+    <meta itemprop="name" content="ALZ Comércio de Carnes | Distribuidora Bovina no Pará" />
+    <meta
+      itemprop="description"
+      content="Abastecemos açougues em Belém e Ananindeua com carnes bovinas selecionadas, cadeia de frio monitorada e rastreabilidade digital."
+    />
+    <meta itemprop="image" content="__SITE_URL__/images/alz-banner.jpg" />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="__SITE_URL__/" />
     <meta
       name="twitter:title"
       content="ALZ Comércio de Carnes | Distribuidora Bovina no Pará"
     />
     <meta
       name="twitter:description"
-      content="Abastecimento B2B de carnes bovinas em Belém e Ananindeua com rastreabilidade digital e cadeia de frio monitorada."
+      content="Abastecemos açougues em Belém e Ananindeua com carnes bovinas selecionadas, cadeia de frio monitorada e rastreabilidade digital."
     />
-    <meta name="twitter:image" content="/images/alz-banner.jpg" />
+    <meta name="twitter:image" content="__SITE_URL__/images/alz-banner.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="ALZ Comércio de Carnes - Cortes nobres bovinos sobre pedra escura"
+    />
 
-    <!-- Typography: Playfair Display + Plus Jakarta Sans + JetBrains Mono -->
+    <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -60,15 +79,16 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Dados Estruturados (JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WholesaleStore",
         "name": "ALZ Comércio de Carnes",
+        "url": "__SITE_URL__/",
         "description": "Distribuidora de carnes bovinas sediada no Pará que abastece pequenos e médios açougues em Belém e Ananindeua com rastreabilidade digital e conformidade socioambiental.",
-        "image": "/images/alz-banner.jpg",
-        "logo": "/images/alz-emblem.png",
+        "image": "__SITE_URL__/images/alz-banner.jpg",
+        "logo": "__SITE_URL__/images/alz-emblem.png",
         "telephone": "+55-91-99615-6672",
         "address": {
           "@type": "PostalAddress",

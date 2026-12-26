@@ -9,6 +9,19 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'resolve-social-meta-url',
+        transformIndexHtml(html: string): string {
+          const rawUrl =
+            process.env.APP_URL ||
+            'https://ais-pre-z4u3phlrrjoklli2hdxp24-277512564730.us-west2.run.app';
+          const siteUrl = rawUrl
+            .trim()
+            .replace(/\/+$/, '')
+            .replace('://ais-dev-', '://ais-pre-');
+          return html.replace(/__SITE_URL__/g, siteUrl);
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

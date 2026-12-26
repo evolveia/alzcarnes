@@ -239,6 +239,8 @@ export function TraceabilitySection() {
       backgroundImage={SCENE_IMAGES.traceabilityFacilityBg}
       backgroundAlt="Corredor frigorífico moderno e centro de controle de qualidade"
       imageOpacity="opacity-56"
+      panDirection="left"
+      parallaxStrength={12}
       overlayClassName="bg-gradient-to-b from-[#0A0A0A]/78 via-[#0A0A0A]/56 to-[#0A0A0A]/80"
       className="py-24 lg:py-32 border-t border-[#C5A059]/12"
     >
