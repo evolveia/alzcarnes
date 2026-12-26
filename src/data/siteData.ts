@@ -2,7 +2,7 @@ export const BRAND_ASSETS = {
   logoDarkText: '/images/alz-logo-dark.png',
   logoLightText: '/images/alz-logo-light.png',
   emblemIcon: '/images/alz-emblem.png',
-  ogBanner: '/images/alz-banner.jpg',
+  ogBanner: '/images/og_alz.jpg',
 };
 
 export const SCENE_IMAGES = {

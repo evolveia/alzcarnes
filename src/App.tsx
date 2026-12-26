@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { Preloader } from './components/Preloader';
 import { Header } from './components/Header';
 import { HeroCarousel } from './components/HeroCarousel';
 import { AboutSection } from './components/AboutSection';
@@ -39,6 +40,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5]">
+        <Preloader />
         <Header />
 
         <main>
