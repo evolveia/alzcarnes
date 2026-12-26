@@ -1,0 +1,6 @@
+{
+  "name": "ALZ Comércio de Carnes",
+  "description": "Distribuidora de carnes bovinas de excelência sediada no Pará, abastecendo pequenos e médios açougues em Belém e Ananindeua com rastreabilidade digital e cadeia de frio monitorada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
