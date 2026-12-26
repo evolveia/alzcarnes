@@ -12,14 +12,11 @@ export default defineConfig(() => {
       {
         name: 'resolve-social-meta-url',
         transformIndexHtml(html: string): string {
-          const rawUrl =
-            process.env.APP_URL ||
-            'https://ais-pre-z4u3phlrrjoklli2hdxp24-277512564730.us-west2.run.app';
-          const siteUrl = rawUrl
-            .trim()
-            .replace(/\/+$/, '')
-            .replace('://ais-dev-', '://ais-pre-');
-          return html.replace(/__SITE_URL__/g, siteUrl);
+          const customUrl = process.env.VITE_SITE_URL?.trim().replace(/\/+$/, '');
+          if (!customUrl) {
+            return html;
+          }
+          return html.replace(/https:\/\/alzcarnes\.vercel\.app/g, customUrl);
         },
       },
       // Copies src/assets into dist/ so root-relative URLs like
